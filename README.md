@@ -9,16 +9,16 @@
   [![License: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-2ea66b?style=flat-square)](LICENSE)
   ![Estado](https://img.shields.io/badge/Estado-prot%C3%B3tipo%20experimental-555?style=flat-square)
 
-  [Interface](#-interface) · [Funcionalidades](#-funcionalidades) · [Instalação](#-instalação-no-windows) · [Testes](#-testes-e-demonstração) · [Limitações](#-limitações-e-uso-responsável)
+  [Interface](#️-interface) · [Funcionalidades](#-funcionalidades) · [Arquitetura](#-arquitetura) · [Instalação](#-instalação-no-windows) · [Demonstração](#-testes-e-demonstração) · [Roadmap](#️-roadmap)
 </div>
 
 ---
 
 ## ✨ Visão geral
 
-O **CutPilot AI** é uma aplicação web local desenvolvida com **Python e Flask** para ajudar criadores a transformar **gravações autorizadas** em vídeos verticais, reunindo aquisição compatível, transcrição, análise editorial, roteiro, narração opcional, montagem e revisão em um só fluxo.
+Criar vídeos curtos a partir de gravações longas envolve transcrever falas, localizar trechos relevantes, editar cenas, legendar e revisar o resultado. O **CutPilot AI** reúne essas etapas em um único estúdio local, desenvolvido com **Python e Flask**, para auxiliar na produção de vídeos verticais a partir de **fontes autorizadas**.
 
-A aplicação utiliza **Whisper**, **Gemini**, **ElevenLabs**, **FFmpeg** e **SQLite**. A produção é **assistida por IA e supervisionada por pessoas**: seleção de acontecimentos, enquadramento, legendas, direitos e qualidade editorial ainda exigem revisão humana.
+Com **Faster Whisper, Gemini, ElevenLabs, FFmpeg e SQLite**, a aplicação organiza tarefas persistentes, oferece análise e roteiro assistidos por IA, permite narração opcional e entrega vídeos para revisão na Biblioteca. **A decisão editorial continua humana:** acontecimentos, recortes, sincronização, qualidade e direitos precisam ser conferidos.
 
 > **Estado atual:** protótipo experimental e projeto de portfólio, não serviço comercial pronto. Não garante cortes profissionais automaticamente, viralização, monetização ou compatibilidade com qualquer URL.
 
@@ -57,23 +57,31 @@ O projeto foi exercitado em ambiente isolado com mídia sintética: transcriçã
 
 ## 🧩 Arquitetura
 
-```text
-Interface web (Flask + HTML/CSS/JS)
-                 │
-         Autopilot / SQLite
-                 │
-   Fonte permitida → Whisper → análise / roteiro
-                                  │
-                   aprovação humana e orçamento
-                                  │
-                    ElevenLabs ou áudio próprio
-                                  │
-                        FFmpeg / montagem
-                                  │
-                         Biblioteca
-                                  │
-                   revisão → rascunhos YouTube
+O fluxo abaixo representa as principais responsabilidades do sistema. As integrações externas são opcionais e sujeitas às autorizações aplicáveis.
+
+```mermaid
+flowchart TD
+    A["Interface web<br/>Flask + HTML/CSS/JS"] --> B["Autopilot<br/>Tarefas persistentes · SQLite"]
+    B --> C{"Fonte permitida?"}
+    C -->|"Sim"| D["Transcrição<br/>Faster Whisper"]
+    C -->|"Não"| X["Bloqueio e mensagem explicativa"]
+    D --> E["Seleção preliminar<br/>e análise / roteiro opcional com Gemini"]
+    E --> F["Revisão humana<br/>e autorização de consumo"]
+    F --> G["Áudio próprio ou narração opcional<br/>ElevenLabs"]
+    G --> H["Montagem vertical<br/>FFmpeg / PyAV"]
+    H --> I["Biblioteca e QA técnico"]
+    I --> J["Revisão humana"]
+    J --> K["Rascunho de publicação<br/>YouTube, com aprovação"]
+
+    classDef main fill:#15352a,stroke:#23a777,color:#e7fff2
+    classDef standard fill:#20272a,stroke:#68777b,color:#f0f5f4
+    classDef caution fill:#493321,stroke:#d5a25b,color:#fff5e8
+    class A,B,H,I main
+    class C,D,E,F,G,J,K standard
+    class X caution
 ```
+
+**Separação de responsabilidades:** o Flask expõe a interface e as APIs; o Autopilot mantém o estado da produção; serviços de IA e edição processam tarefas; a Biblioteca exige revisão antes de qualquer publicação.
 
 **Tecnologias principais:** Python 3.13, Flask, SQLite, Faster Whisper, PyAV, FFmpeg, yt-dlp (para fontes compatíveis), HTML, CSS, JavaScript e integrações Google/ElevenLabs. `app.py` inicia o servidor local; `library_routes.py`, `publication_routes.py` e `studio_routes.py` organizam parte das rotas. Os dados de execução ficam em pastas locais ignoradas pelo Git.
 
@@ -123,7 +131,35 @@ Get-ChildItem static -Filter *.js | ForEach-Object { node --check $_.FullName }
 node tests/test_geometry.js
 ```
 
-Os testes utilizam simulações de APIs, arquivos temporários e, em alguns casos, amostras audiovisuais opcionais. Consulte a [demonstração segura com dados fictícios](docs/DEMONSTRACAO.md), que não expõe o acervo real ou credenciais.
+Os testes utilizam simulações de APIs, arquivos temporários e, em alguns casos, amostras audiovisuais opcionais.
+
+### Veja a interface sem credenciais
+
+Execute uma demonstração isolada com **dados fictícios**, sem acessar a Biblioteca real, baixar vídeos ou consumir APIs:
+
+```powershell
+.\.venv\Scripts\python.exe demo\studio_demo.py
+```
+
+Abra **http://127.0.0.1:5051/**. A demonstração é somente de interface: botões que alterariam dados são bloqueados e o cartão de vídeo é ilustrativo. Consulte os detalhes em [Demonstração segura](docs/DEMONSTRACAO.md).
+
+**Demonstração animada:** uma gravação real da navegação ainda não foi publicada. As capturas acima exibem telas de demonstração, não etapas de uma execução real.
+
+## 🗺️ Roadmap
+
+O CutPilot AI é um **protótipo em evolução**. O roadmap diferencia funcionalidades existentes de melhorias planejadas, sem prometer prazos.
+
+| Situação | Entrega |
+| --- | --- |
+| ✅ Implementado | Interface responsiva, tarefas persistentes, transcrição local, montagem vertical e Biblioteca de revisão |
+| ✅ Implementado com supervisão | Roteiros assistidos, narração opcional, autorização de consumo e rascunhos YouTube |
+| 🔄 Em evolução | Melhor seleção de acontecimentos completos e correspondência entre imagem, fala e roteiro |
+| 🔄 Em evolução | Enquadramento adaptativo para gameplay, webcam, entrevistas e outros formatos |
+| 📋 Planejado | Validação editorial e audiovisual mais abrangente em gravações autorizadas |
+| ⛔ Dependente de autorização | Reavaliar aquisição audiovisual por links YouTube, atualmente desabilitada |
+| 📋 Futuro | Ampliar a integração de publicação somente após validar políticas, permissões e fluxos de aprovação |
+
+Os itens planejados **não estão disponíveis** na versão atual. Veja as [limitações e regras de fontes](#️-limitações-e-uso-responsável) abaixo.
 
 ## ⚠️ Limitações e uso responsável
 
