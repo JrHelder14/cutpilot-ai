@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CutPilot AI</title>
+  <meta name="description" content="Plataforma de produção de vídeos curtos com inteligência artificial.">
+  <link rel="stylesheet" href="/static/app.css?v=studio1">
+  <link rel="stylesheet" href="/static/studio.css?v=dashboard-reference">
+  <link rel="stylesheet" href="/static/cutpilot-premium.css?v=2">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<aside aria-label="Navegação principal">
+  <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">▶</span><span><strong>CutPilot <em>AI</em></strong><small>ESTÚDIO DE PRODUÇÃO</small></span></a>
+  <nav aria-label="Seções do Studio">
+    <a href="#inicio">Dashboard</a><a href="#autopilot">Autopilot</a><a href="#biblioteca">Biblioteca</a><a href="#publicacoes">Publicações</a><a href="#configuracoes">Configurações</a>
+    <span class="nav-caption">FERRAMENTAS</span><a href="#avancado">Avançado</a>
+  </nav>
+  <p class="sidebar-note"><span class="status-dot"></span> Ambiente local<br><span>Revisão humana obrigatória</span></p>
+</aside>
+<main id="conteudo" tabindex="-1">
+  <header class="topbar"><div><small>SEU ESPAÇO DE PRODUÇÃO <span aria-hidden="true"> / </span> STUDIO</small><h1>CutPilot AI</h1><p>Plataforma de produção de vídeos curtos com inteligência artificial.</p></div><span id="status" class="badge" role="status">Verificando</span></header>
+  <div id="dashboard-page" data-studio-page="inicio">
+    <section class="dashboard-heading studio-hero" aria-labelledby="hero-title">
+      <div class="studio-hero-copy">
+        <span class="eyebrow"><span class="hero-spark" aria-hidden="true">✦</span> SEU ESTÚDIO CRIATIVO</span>
+        <h2 id="hero-title">Uma ideia. <span>Infinitas possibilidades.</span></h2>
+        <p>Transforme gravações autorizadas em histórias prontas para ganhar vida. Tudo sob seu controle, em um só lugar.</p>
+        <div class="hero-actions">
+          <a class="button-link hero-primary" href="#autopilot"><span aria-hidden="true">＋</span> Nova produção <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="#biblioteca">Explorar biblioteca <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-footnote"><span class="hero-pulse" aria-hidden="true"></span> Ambiente local <span aria-hidden="true">·</span> Revisão humana em cada etapa</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-glow"></div>
+        <div class="video-stage">
+          <div class="video-stage-top"><span class="stage-dots"><i></i><i></i><i></i></span><span>ESPAÇO DE CRIAÇÃO</span><span class="stage-res">9:16</span></div>
+          <div class="video-stage-body">
+            <div class="video-portrait"><div class="portrait-halo"></div><span class="portrait-play">▶</span><span class="portrait-tag">PRÉVIA</span><span class="portrait-lines"><i></i><i></i></span></div>
+            <div class="stage-timeline"><span>FONTE</span><div class="timeline-bars"><i></i><i></i><i></i><i></i><i></i></div><span>EDIÇÃO</span><div class="timeline-bars accent-bars"><i></i><i></i><i></i></div><span>REVISÃO</span></div>
+          </div>
+          <div class="video-stage-foot"><span><b></b> Fluxo guiado</span><span>01 / 03</span></div>
+        </div>
+        <div class="visual-floating"><span class="floating-symbol">✦</span><span><strong>IA + sua criatividade</strong><small>Controle do início ao fim</small></span></div>
+      </div>
+    </section>
+    <div class="workspace-grid"><div class="workspace-main">
+      <section class="source-card" aria-labelledby="source-title"><div class="source-heading"><div class="source-icon" aria-hidden="true">↗</div><div><small>NOVA PRODUÇÃO</small><h2 id="source-title">Comece pela sua fonte</h2><p>Escolha como trazer seu conteúdo para o estúdio.</p></div></div><form id="quick-source-form" class="quick-source"><label for="quick-source">Arquivo local ou URL direta autorizada</label><div class="source-row"><input id="quick-source" autocomplete="off" placeholder="Endereço ou caminho local"><button type="submit">Continuar <span aria-hidden="true">→</span></button></div><p id="quick-source-message" role="status">Você revisará direitos e custos antes de iniciar.</p></form><div class="source-divider"><span>ou</span></div><div class="source-footer"><div><label class="file-pick" for="quick-file"><span aria-hidden="true">＋</span> Selecionar arquivo</label><input id="quick-file" class="visually-hidden" type="file" accept=".mp4,.webm,.mkv,.mov"><p>Abre o processamento avançado · MP4, MOV, MKV ou WebM</p></div><span>O download do YouTube e o monitoramento remoto estão indisponíveis.</span></div></section>
+      <div class="overview-heading"><div><small>ACOMPANHAMENTO</small><h2>Seu estúdio em resumo</h2></div><span>Dados locais</span></div>
+      <section id="inicio" class="stats" aria-label="Resumo da operação"><article><span class="stat-icon" aria-hidden="true">◷</span><div><small>PROCESSAMENTO</small><b id="task-state">—</b><span class="stat-caption">Processamento clássico</span></div></article><article><span class="stat-icon" aria-hidden="true">▤</span><div><small>NA BIBLIOTECA</small><b id="clip-count">—</b><span class="stat-caption">Vídeos cadastrados</span></div></article><article><span class="stat-icon" aria-hidden="true">✓</span><div><small>EM REVISÃO</small><b id="review-count">—</b><span class="stat-caption">Aguardando decisão</span></div></article></section>
+      <section class="activity-panel"><div class="section-heading"><div><small>HISTÓRICO LOCAL</small><h2>Atividade recente</h2></div><a href="#avancado">Ver detalhes <span aria-hidden="true">↗</span></a></div><div id="dashboard-history" class="activity-list">Carregando histórico…</div></section>
+    </div><div class="workspace-side"><section class="side-panel task-panel"><div class="section-heading"><div><small>PRODUÇÃO</small><h2>Última tarefa</h2></div><span class="side-symbol" aria-hidden="true">✦</span></div><p id="dashboard-autopilot" role="status">Consultando última tarefa…</p><a class="side-link" href="#autopilot">Abrir Autopilot <span aria-hidden="true">→</span></a></section>
+    <section class="side-panel recent-panel"><div class="section-heading"><div><small>SUA BIBLIOTECA</small><h2>Vídeos recentes</h2></div><a href="#biblioteca">Ver todos <span aria-hidden="true">↗</span></a></div><div id="dashboard-recent" class="activity-list">Carregando vídeos…</div><a class="side-link" href="#biblioteca">Abrir Biblioteca <span aria-hidden="true">→</span></a></section>
+    <section class="side-panel quick-panel"><small>PRÓXIMOS PASSOS</small><h2>Continue de onde parou</h2><a href="#biblioteca"><span class="quick-icon" aria-hidden="true">▣</span><span><strong>Revisar cortes</strong><small>Encontre seus vídeos</small></span><b aria-hidden="true">→</b></a><a href="#publicacoes"><span class="quick-icon" aria-hidden="true">↗</span><span><strong>Publicações</strong><small>Prepare seus rascunhos</small></span><b aria-hidden="true">→</b></a></section></div></div>
+  </div>
+  <section id="processar" class="panel"><h2>Novo processamento</h2><p>Use um arquivo local ou URL direta autorizada. A aquisição de YouTube e o monitoramento remoto estão temporariamente indisponíveis; a consulta de metadados continua disponível.</p><form id="form"><div class="grid"><label>Link ou caminho local<input name="source" placeholder="https://... ou caminho completo"></label><label>Selecionar arquivo<input name="file" type="file" accept=".mp4,.webm,.mkv,.mov"></label><label>Operação<select name="mode"><option value="file">Processar arquivo / metadados</option><option value="monitor">Monitorar arquivo local</option></select></label><label>Perfil de monitoramento<select name="profile"><option value="rapido">Rápido</option><option value="qualidade">Qualidade</option></select></label><label>Créditos da fonte<input name="credit" placeholder="Criador e licença"></label><label>Limiar editorial (experimental)<input name="threshold" type="number" min="0" max="100" value="70"></label><label>Máximo de cortes<input name="count" type="number" min="1" max="10" value="1"></label></div><label class="check"><input type="checkbox" name="semantic"> Análise semântica opcional para arquivo</label><label class="check"><input type="checkbox" name="authorized" required> Confirmo autorização para uso e processamento da fonte.</label><div class="actions"><button>Iniciar processamento</button><button type="button" class="secondary" id="stop">Solicitar interrupção</button></div></form><p id="message" role="status"></p><h3>Registro de execução</h3><pre id="logs">Nenhuma tarefa iniciada nesta sessão.</pre></section>
+  <section id="biblioteca"><div class="section-title"><div><small>REVISÃO EDITORIAL</small><h2>Biblioteca de cortes</h2></div><label class="filter-label">Estado<select id="filter"><option value="">Todos os estados</option><option>aguardando revisão</option><option>aprovado</option><option>rejeitado</option><option>publicado</option></select></label></div><div id="clips" class="library"></div></section>
+  <section id="configuracoes" class="panel"><small>AMBIENTE LOCAL</small><h2>Configurações e integrações</h2><p>O estado abaixo indica apenas configuração local; não confirma conexão, permissões ou saldo.</p><div id="integration-state" class="integration-list" role="status">Consultando configuração…</div><p>As credenciais são configuradas no ambiente do servidor e não são exibidas aqui. O envio de vídeos continua sujeito à aprovação explícita.</p><p class="settings-note">CutPilot AI · versão de desenvolvimento local</p></section>
+</main>
+<script>window.localToken={{ token|tojson }};</script><script src="/static/app.js?v=p91"></script><script src="/static/geometry.js"></script><script src="/static/editor.js?v=p9"></script><script src="/static/copilot.js"></script><script src="/static/creator.js"></script><script src="/static/director.js?v=script-409-20261121-2"></script><script src="/static/publications.js?v=p91"></script><script src="/static/autopilot.js?v=p9"></script><script src="/static/studio.js?v=p92"></script>
+</body></html>

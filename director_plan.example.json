@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "profile": "rapidos",
+  "title": "Título para revisão",
+  "hook": "",
+  "context": "",
+  "development": "",
+  "demonstration": "",
+  "commentary": "",
+  "conclusion": "",
+  "evidence": "Descreva fontes autorizadas e timestamps que sustentam as afirmações.",
+  "project": {
+    "source": "CAMINHO_ABSOLUTO_DO_VIDEO",
+    "authorized": false,
+    "voice_provider": "elevenlabs",
+    "layout": "generic",
+    "hook": "",
+    "credit": "",
+    "permissions": "",
+    "segments": [
+      {"start": 0, "end": 20, "text": "Substitua pelo roteiro revisado.", "audio": "CAMINHO_DO_AUDIO_EXISTENTE", "layout": "generic"}
+    ]
+  }
+}

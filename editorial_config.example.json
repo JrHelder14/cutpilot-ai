@@ -1,0 +1,9 @@
+﻿{
+  "threshold": 70,
+  "min_duration": 15,
+  "max_duration": 60,
+  "min_confidence": -1.0,
+  "min_word_probability": 0.35,
+  "max_repetition": 0.45,
+  "weights": {"text": 35, "context": 30, "audio": 20, "visual": 15}
+}
